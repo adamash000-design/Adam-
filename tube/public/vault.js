@@ -256,7 +256,7 @@ async function refresh() {
   try {
     data = await api('/api/vault');
   } catch (e) {
-    if (token) box.innerHTML = `<p class="vault-empty">לא ניתן לטעון את המחסן (${esc(e.message)}).</p>`;
+    if (token) box.innerHTML = `<p class="vault-empty">${/BLOB|token|store/i.test(e.message) || e.message.startsWith('HTTP 5') ? 'האחסון עוד לא מחובר ב-Vercel, אז אי אפשר לשמור כאן כלום עדיין.' : `לא ניתן לטעון את המחסן (${esc(e.message)}).`}</p>`;
     return;
   }
   const media = data.files.filter((f) => IMAGE.test(f.name) || VIDEO.test(f.name));

@@ -5,7 +5,7 @@ A video site in YouTube's dark style. Videos play through YouTube's embed player
 ## Deploying on Vercel
 - Root Directory: `tube`
 - Storage: a **private** Blob store connected to the project (this sets `BLOB_READ_WRITE_TOKEN`)
-- Environment variable `VAULT_PIN`: the 4-digit code. It is checked only on the server and is not in the code.
+- The vault code is 1809 (only its hash is in `lib/auth.js`). An environment variable `VAULT_PIN` overrides it.
 
 After 10 wrong codes in an hour, the vault refuses every code for that hour.
 

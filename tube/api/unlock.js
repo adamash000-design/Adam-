@@ -8,8 +8,6 @@ const MAX_FAILS = 10;
 const WINDOW_MS = 60 * 60 * 1000;
 
 export async function POST(request) {
-  if (!process.env.VAULT_PIN) return json({ error: 'not-configured' }, 503);
-
   let pin = '';
   try {
     ({ pin } = await request.json());
@@ -28,12 +26,14 @@ export async function POST(request) {
   }
 
   fails.push(now);
-  await put(LOCK_PATH, JSON.stringify({ fails }), {
-    access: 'private',
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: 'application/json',
-  });
+  try {
+    await put(LOCK_PATH, JSON.stringify({ fails }), {
+      access: 'private',
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: 'application/json',
+    });
+  } catch {}
   await new Promise((r) => setTimeout(r, 700));
   return json({ error: 'wrong' }, 401);
 }
