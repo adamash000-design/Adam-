@@ -1,0 +1,16 @@
+# AdamTube
+
+A video site in YouTube's dark style. Videos play through YouTube's embed player. Tapping the search button 4 times quickly opens a passcode screen (in French); the right code opens a private vault for links, notes, images and files, stored in Vercel Blob. A wrong code goes straight back to the video site.
+
+## Deploying on Vercel
+- Root Directory: `tube`
+- Storage: a **private** Blob store connected to the project (this sets `BLOB_READ_WRITE_TOKEN`)
+- Environment variable `VAULT_PIN`: the 4-digit code. It is checked only on the server and is not in the code.
+
+After 10 wrong codes in an hour, the vault refuses every code for that hour.
+
+## Editing videos
+`public/videos.js` holds the home-page list. Videos added with "יצירה" are kept in that browser only.
+
+## Rebuilding the upload library
+`npm install && npm run vendor` rebuilds `public/vendor/blob-client.js` from `@vercel/blob`.

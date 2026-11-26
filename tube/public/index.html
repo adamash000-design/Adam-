@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="robots" content="noindex, nofollow">
+<title>AdamTube</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='5' fill='%23f00'/%3E%3Cpath d='M11 6l7 4-7 4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mh-start">
+    <button class="icon-btn" id="menuBtn" aria-label="תפריט">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+    <a class="logo" href="#/" aria-label="דף הבית">
+      <svg viewBox="0 0 28 20" class="logo-mark"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
+      <span class="logo-text">AdamTube</span><sup class="logo-cc">IL</sup>
+    </a>
+  </div>
+  <form class="search" id="searchForm" role="search">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="חיפוש" autocomplete="off" aria-label="חיפוש">
+    </div>
+    <button class="search-btn" id="searchBtn" type="submit" aria-label="חיפוש">
+      <svg viewBox="0 0 24 24"><path d="M20.87 20.17l-5.59-5.59A7.46 7.46 0 0016.75 10 7.5 7.5 0 109.25 17.5a7.46 7.46 0 004.58-1.47l5.59 5.59zM3.75 10a5.5 5.5 0 1111 0 5.5 5.5 0 01-11 0z"/></svg>
+    </button>
+    <button class="icon-btn mic" type="button" aria-label="חיפוש קולי">
+      <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm6-3a6 6 0 01-5 5.91V21h-2v-3.09A6 6 0 016 12h2a4 4 0 008 0z"/></svg>
+    </button>
+  </form>
+  <div class="mh-end">
+    <button class="create-btn" id="addVideoBtn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20 12h-7V5h-2v7H4v2h7v7h2v-7h7z"/></svg><span>יצירה</span>
+    </button>
+    <button class="icon-btn bell" aria-label="התראות">
+      <svg viewBox="0 0 24 24"><path d="M10 20h4a2 2 0 01-4 0zm8.5-4.3V11a6.5 6.5 0 00-5-6.32V4a1.5 1.5 0 00-3 0v.68A6.5 6.5 0 005.5 11v4.7L4 17.2V18h16v-.8z"/></svg>
+      <span class="badge" dir="ltr">9+</span>
+    </button>
+    <span class="avatar" aria-hidden="true">A</span>
+  </div>
+</header>
+
+<nav class="guide" id="guide" aria-label="ניווט">
+  <a href="#/" class="guide-item" data-route="home"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10h-5v-6H9v6H4z"/></svg><span>דף הבית</span></a>
+  <a href="#/c/shorts" class="guide-item" data-route="shorts"><svg viewBox="0 0 24 24"><path d="M17.8 9.4l-1.3-.6 1.3-.7a3.5 3.5 0 00-3.3-6.2L7.6 5.6a3.5 3.5 0 00-.2 6.1l1.3.6-1.3.7a3.5 3.5 0 003.3 6.2l6.9-3.7a3.5 3.5 0 00.2-6.1zM10 14.6V8.4l5 3.1z"/></svg><span>Shorts</span></a>
+  <a href="#/c/subs" class="guide-item" data-route="subs"><svg viewBox="0 0 24 24"><path d="M10 18v-6l5 3zm7-15H7v1h10zm3 3H4v1h16zm2 3H2v12h20zM3 10h18v10H3z"/></svg><span>מינויים</span></a>
+  <hr>
+  <a href="#/c/you" class="guide-item" data-route="you"><svg viewBox="0 0 24 24"><path d="M4 20h14v1H3V6h1zm6-10.5v7l6-3.5zM22 3v15H6V3zm-1 1H7v13h14z"/></svg><span>אתה</span></a>
+  <a href="#/c/history" class="guide-item" data-route="history"><svg viewBox="0 0 24 24"><path d="M14.97 16.95L10 13.87V7h2v5.76l4.03 2.49zM12 3a9 9 0 00-8.9 7.6H1l3 3 3-3H4.9A7.2 7.2 0 1112 19.2a7.1 7.1 0 01-5-2l-1.3 1.2A9 9 0 1012 3z"/></svg><span>היסטוריה</span></a>
+  <a href="#/c/liked" class="guide-item" data-route="liked"><svg viewBox="0 0 24 24"><path d="M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h14.43c1.06 0 1.98-.67 2.19-1.61l1.34-6c.27-1.25-.76-2.39-2.19-2.39zM7 20H4v-8h3zm12.98-6.83l-1.34 6c-.1.48-.61.83-1.21.83H8v-8.61l5.6-6.06a1.06 1.06 0 011.77 1.15L13.85 12h4.92c.98 0 1.39.66 1.21 1.17z"/></svg><span>סרטונים שאהבתי</span></a>
+  <hr>
+  <p class="guide-title">גלה</p>
+  <a href="#/c/music" class="guide-item" data-route="music"><svg viewBox="0 0 24 24"><path d="M12 4v9.38A4 4 0 1014 17V8h6V4z"/></svg><span>מוזיקה</span></a>
+  <a href="#/c/movies" class="guide-item" data-route="movies"><svg viewBox="0 0 24 24"><path d="M22 4v16H2V4zm-1 1H3v14h18zM10 8l6 4-6 4z"/></svg><span>סרטים</span></a>
+  <a href="#/c/learn" class="guide-item" data-route="learn"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg><span>למידה</span></a>
+  <p class="guide-foot">© 2026 AdamTube</p>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<main id="app" class="app"></main>
+
+<div id="lock" class="lock" hidden></div>
+<div id="vault" class="vault" hidden></div>
+
+<script src="videos.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

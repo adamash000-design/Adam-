@@ -1,0 +1,14 @@
+{
+  "name": "adamtube",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "esbuild vendor-src/blob-client.js --bundle --format=esm --minify --platform=browser --outfile=public/vendor/blob-client.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}
