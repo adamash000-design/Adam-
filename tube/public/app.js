@@ -2,14 +2,14 @@ import { openLock } from './vault.js';
 
 const app = document.getElementById('app');
 const CUSTOM_KEY = 'tube.custom';
-const SECRET_TAPS = 4;
-const TAP_GAP_MS = 1200;
+const SECRET_TAPS = 3;
+const TAP_GAP_MS = 1500;
 
 const CHIPS = [
-  ['all', 'הכול'], ['music', 'מוזיקה'], ['movies', 'סרטים מצוירים'], ['fun', 'בידור'],
-  ['learn', 'למידה'], ['mine', 'הסרטונים שלי'], ['live', 'בשידור חי'], ['new', 'הועלו לאחרונה'],
+  ['all', 'הכול'], ['tech', 'טכנולוגיה'], ['apple', 'אפל'], ['samsung', 'סמסונג'], ['science', 'מדע'],
+  ['learn', 'למידה'], ['fun', 'בידור'], ['music', 'מוזיקה'], ['mine', 'הסרטונים שלי'], ['new', 'הועלו לאחרונה'],
 ];
-const ROUTE_CAT = { music: 'music', movies: 'movies', learn: 'learn', shorts: 'fun' };
+const ROUTE_CAT = { music: 'music', tech: 'tech', science: 'science', learn: 'learn', shorts: 'fun' };
 
 export const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -160,7 +160,7 @@ export function goHome() {
   else route();
 }
 
-// Search: a normal tap searches; four quick taps in a row open the passcode screen.
+// Search: a normal tap searches; three quick taps in a row open the passcode screen.
 let taps = 0;
 let lastTap = 0;
 document.getElementById('searchBtn').addEventListener('click', (e) => {

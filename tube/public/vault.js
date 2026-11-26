@@ -6,17 +6,6 @@ const KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'],
 const IMAGE = /\.(png|jpe?g|gif|webp|avif|bmp|svg|heic)$/i;
 const VIDEO = /\.(mp4|webm|mov|m4v)$/i;
 
-const ICONS = {
-  lock: '<svg viewBox="0 0 24 24"><path d="M17 9V7A5 5 0 007 7v2H5v13h14V9zm-8-2a3 3 0 016 0v2H9zm8 13H7v-9h10z"/></svg>',
-  link: '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 010-1.4l3.4-3.4a1 1 0 111.4 1.4L12 13.4a1 1 0 01-1.4 0zm-2.1 6.1a4.5 4.5 0 01-3.2-7.7l2.1-2.1a1 1 0 011.4 1.4l-2.1 2.1a2.5 2.5 0 003.5 3.5l2.1-2.1a1 1 0 011.4 1.4l-2.1 2.1a4.5 4.5 0 01-3.1 1.4zm7.1-5.5a1 1 0 01-.7-1.7l2.1-2.1a2.5 2.5 0 00-3.5-3.5l-2.1 2.1a1 1 0 01-1.4-1.4l2.1-2.1a4.5 4.5 0 016.4 6.4l-2.1 2.1a1 1 0 01-.8.3z"/></svg>',
-  note: '<svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm2 2v14h10V8h-3V5zm2 6h6v2H9zm0 4h6v2H9z"/></svg>',
-  file: '<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zm2 2v16h10V9h-5V4z"/></svg>',
-  upload: '<svg viewBox="0 0 24 24"><path d="M11 16V7.8l-3.6 3.6L6 10l6-6 6 6-1.4 1.4L13 7.8V16zm-6 4v-4h2v2h10v-2h2v4z"/></svg>',
-  open: '<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>',
-  down: '<svg viewBox="0 0 24 24"><path d="M11 4h2v8.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>',
-  copy: '<svg viewBox="0 0 24 24"><path d="M8 2h12v14h-2V4H8zM4 6h12v16H4zm2 2v12h8V8z"/></svg>',
-  del: '<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 13H7zm2 2l.8 9h6.4l.8-9z"/></svg>',
-};
 
 /* ---------- Passcode screen (text in French, like an iPhone) ---------- */
 
@@ -107,9 +96,28 @@ async function press(d) {
   setTimeout(() => closeLock(true), 650);
 }
 
-/* ---------- Vault ---------- */
+/* ---------- Vault (Adam Glass design system) ---------- */
 
+// Line glyphs drawn like the design system's: 24px grid, 2px stroke, round caps.
+const g = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  lock: g('<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  upload: g('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>'),
+  link: g('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'),
+  note: g('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+  file: g('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'),
+  photo: g('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>'),
+  copy: g('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  open: g('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
+  down: g('<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 20h14"/>'),
+  trash: g('<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  close: g('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+  check: g('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+};
+
+const KINDS = [['all', 'הכול'], ['links', 'קישורים'], ['media', 'תמונות'], ['files', 'קבצים'], ['notes', 'פתקים']];
 let token = '';
+let filter = 'all';
 
 const fileUrl = (path, dl) => `/api/file?path=${encodeURIComponent(path)}&t=${encodeURIComponent(token)}${dl ? '&dl=1' : ''}`;
 
@@ -120,6 +128,13 @@ function fmtSize(n) {
   return `${n.toFixed(i ? 1 : 0)} ${u[i]}`;
 }
 const fmtDate = (t) => new Date(t).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
 
 async function api(path, opts = {}) {
   const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), authorization: `Bearer ${token}` } });
@@ -133,9 +148,9 @@ async function api(path, opts = {}) {
 
 function toast(msg) {
   const t = document.createElement('div');
-  t.className = 'toast';
+  t.className = 'vault-toast ag-glass ag-rise';
   t.textContent = msg;
-  document.body.append(t);
+  vaultEl.append(t);
   setTimeout(() => t.remove(), 2200);
 }
 
@@ -149,49 +164,89 @@ function lockVault() {
 
 function openVault(t) {
   token = t;
+  filter = 'all';
   document.body.style.overflow = 'hidden';
-  vaultEl.hidden = false;
+  vaultEl.className = 'vault ag-page ag-scope';
   vaultEl.dir = 'rtl';
+  vaultEl.hidden = false;
   vaultEl.innerHTML = `
-    <div class="v-top">
-      <h1>${ICONS.lock}המחסן שלי</h1>
-      <button class="v-btn" id="vLock">${ICONS.lock}נעילה</button>
-    </div>
-    <div class="v-body">
-      <div class="drop" id="vDrop">
-        <div>גוררים לכאן קבצים, תמונות או סרטונים, או בוחרים פעולה:</div>
-        <div class="v-actions">
-          <button class="v-btn primary" id="vUpload">${ICONS.upload}העלאת קבצים</button>
-          <button class="v-btn" id="vAddLink">${ICONS.link}הוספת קישור</button>
-          <button class="v-btn" id="vAddNote">${ICONS.note}הוספת פתק</button>
+    <div class="vault-wall ag-wallpaper" aria-hidden="true"></div>
+    <header class="ag-toolbar vault-bar">
+      <div class="ag-toolbar-group"><button class="ag-btn ag-btn--icon" id="vLock" type="button" aria-label="נעילה">${ICON.lock}</button></div>
+      <div class="ag-toolbar-title">המחסן</div>
+      <div class="ag-toolbar-group">
+        <button class="ag-btn ag-btn--icon" id="vAddNote" type="button" aria-label="פתק חדש">${ICON.note}</button>
+        <button class="ag-btn ag-btn--icon" id="vAddLink" type="button" aria-label="קישור חדש">${ICON.link}</button>
+        <button class="ag-btn ag-btn--icon" id="vUploadTop" type="button" aria-label="העלאת קבצים">${ICON.upload}</button>
+      </div>
+    </header>
+    <main class="vault-main">
+      <h1 class="ag-largetitle">המחסן שלי</h1>
+      <div class="vault-seg-wrap"><div class="ag-seg" id="vSeg" role="group" aria-label="סינון">
+        ${KINDS.map(([k, label]) => `<button type="button" value="${k}" aria-pressed="${k === filter}">${label}</button>`).join('')}
+      </div></div>
+      <article class="ag-tile ag-glass vault-drop" id="vDrop">
+        <div class="ag-tile-eyebrow">העלאה</div>
+        <h2 class="ag-tile-title">גוררים לכאן קבצים, תמונות וסרטונים.</h2>
+        <p class="ag-tile-body">הכול נשמר באחסון פרטי ונפתח מכל מחשב אחרי הקוד.</p>
+        <div class="ag-tile-actions">
+          <button class="ag-btn ag-btn--prominent" id="vUpload" type="button">${ICON.upload} העלאת קבצים</button>
+          <button class="ag-btn" id="vAddLink2" type="button">${ICON.link} קישור חדש</button>
+          <button class="ag-btn" id="vAddNote2" type="button">${ICON.note} פתק חדש</button>
         </div>
         <input type="file" id="vFile" multiple hidden>
-      </div>
-      <div class="progress" id="vProgress"></div>
-      <div id="vContent"><p class="v-empty">טוען…</p></div>
-    </div>`;
-  vaultEl.querySelector('#vLock').onclick = lockVault;
-  const input = vaultEl.querySelector('#vFile');
-  vaultEl.querySelector('#vUpload').onclick = () => input.click();
+      </article>
+      <ul class="ag-list vault-progress" id="vProgress" hidden></ul>
+      <div id="vContent" class="vault-content"><p class="vault-empty">טוען…</p></div>
+    </main>`;
+
+  const $ = (s) => vaultEl.querySelector(s);
+  $('#vLock').onclick = lockVault;
+  const input = $('#vFile');
+  $('#vUpload').onclick = $('#vUploadTop').onclick = () => input.click();
   input.onchange = () => {
     uploadFiles([...input.files]);
     input.value = '';
   };
-  vaultEl.querySelector('#vAddLink').onclick = () => itemDialog('link');
-  vaultEl.querySelector('#vAddNote').onclick = () => itemDialog('note');
+  for (const id of ['#vAddLink', '#vAddLink2']) $(id).onclick = (e) => itemSheet('link', e.currentTarget);
+  for (const id of ['#vAddNote', '#vAddNote2']) $(id).onclick = (e) => itemSheet('note', e.currentTarget);
+  $('#vSeg').addEventListener('ag-change', (e) => {
+    filter = e.detail.value;
+    applyFilter();
+  });
 
-  const drop = vaultEl.querySelector('#vDrop');
+  const drop = $('#vDrop');
   vaultEl.ondragover = (e) => {
     e.preventDefault();
-    drop.classList.add('over');
+    drop.classList.add('is-over');
   };
-  vaultEl.ondragleave = (e) => e.target === vaultEl && drop.classList.remove('over');
+  vaultEl.ondragleave = (e) => !vaultEl.contains(e.relatedTarget) && drop.classList.remove('is-over');
   vaultEl.ondrop = (e) => {
     e.preventDefault();
-    drop.classList.remove('over');
+    drop.classList.remove('is-over');
     if (e.dataTransfer.files.length) uploadFiles([...e.dataTransfer.files]);
   };
+  window.AdamGlass?.init(vaultEl);
   refresh();
+}
+
+function applyFilter() {
+  vaultEl.querySelectorAll('[data-kind]').forEach((s) => (s.hidden = filter !== 'all' && s.dataset.kind !== filter));
+  const drop = vaultEl.querySelector('#vDrop');
+  if (drop) drop.hidden = filter !== 'all';
+}
+
+const btn = (icon, label, attrs = '', cls = '') =>
+  `<button class="ag-btn ag-btn--icon ag-btn--sm ag-btn--bare ${cls}" type="button" aria-label="${label}" title="${label}" ${attrs}>${icon}</button>`;
+const linkBtn = (icon, label, href, extra = '') =>
+  `<a class="ag-btn ag-btn--icon ag-btn--sm ag-btn--bare" href="${href}" aria-label="${label}" title="${label}" ${extra}>${icon}</a>`;
+const del = (path, name) => btn(ICON.trash, 'מחיקה', `data-del="${esc(path)}" data-name="${esc(name)}"`, 'ag-btn--destructive');
+
+function section(kind, title, count, body) {
+  return `<section class="ag-list-section" data-kind="${kind}">
+    <div class="ag-list-header">${title} · ${count}</div>
+    ${count ? body : '<ul class="ag-list"><li><div class="ag-row"><span class="ag-row-body"><span class="ag-row-subtitle">אין עדיין.</span></span></div></li></ul>'}
+  </section>`;
 }
 
 async function refresh() {
@@ -201,46 +256,45 @@ async function refresh() {
   try {
     data = await api('/api/vault');
   } catch (e) {
-    if (token) box.innerHTML = `<p class="v-empty">לא ניתן לטעון את המחסן (${esc(e.message)}).</p>`;
+    if (token) box.innerHTML = `<p class="vault-empty">לא ניתן לטעון את המחסן (${esc(e.message)}).</p>`;
     return;
   }
   const media = data.files.filter((f) => IMAGE.test(f.name) || VIDEO.test(f.name));
   const others = data.files.filter((f) => !media.includes(f));
   const links = data.items.filter((i) => i.type === 'link');
   const notes = data.items.filter((i) => i.type === 'note');
-  const sec = (title, count, body) => `<section class="v-sec"><h2>${title}<span>${count}</span></h2>${count ? body : '<p class="v-empty">אין עדיין.</p>'}</section>`;
-  const delBtn = (path) => `<button class="mini-btn del" data-del="${esc(path)}" title="מחיקה">${ICONS.del}</button>`;
 
   box.innerHTML = [
-    sec('קישורים', links.length, `<div class="v-list">${links.map((l) => `
-      <div class="v-row"><span class="ic">${ICONS.link}</span>
-        <a class="tx" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.title || new URL(l.url).hostname)}</b><small>${esc(l.url)}</small></a>
-        <button class="mini-btn" data-copy="${esc(l.url)}" title="העתקה">${ICONS.copy}</button>${delBtn(l.path)}</div>`).join('')}</div>`),
-    sec('תמונות וסרטונים', media.length, `<div class="gallery">${media.map((f) => `
-      <div class="tile">${VIDEO.test(f.name)
+    section('links', 'קישורים', links.length, `<ul class="ag-list">${links.map((l) => `
+      <li><div class="ag-row">
+        <span class="ag-row-icon" style="--ag-tile:var(--blue)">${ICON.link}</span>
+        <a class="ag-row-body" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="ag-row-title">${esc(l.title || hostOf(l.url))}</span><span class="ag-row-subtitle ltr">${esc(l.url)}</span></a>
+        ${btn(ICON.copy, 'העתקה', `data-copy="${esc(l.url)}"`)}${del(l.path, l.title || hostOf(l.url))}
+      </div></li>`).join('')}</ul>`),
+    section('media', 'תמונות וסרטונים', media.length, `<div class="vault-gallery">${media.map((f) => `
+      <figure class="vault-shot">${VIDEO.test(f.name)
         ? `<video src="${fileUrl(f.path)}#t=0.1" preload="metadata" muted playsinline data-view="${esc(f.path)}"></video>`
         : `<img src="${fileUrl(f.path)}" loading="lazy" alt="${esc(f.name)}" data-view="${esc(f.path)}">`}
-        <div class="tile-bar"><a class="mini-btn" href="${fileUrl(f.path, 1)}" title="הורדה">${ICONS.down}</a>${delBtn(f.path)}</div></div>`).join('')}</div>`),
-    sec('קבצים', others.length, `<div class="v-list">${others.map((f) => `
-      <div class="v-row"><span class="ic">${ICONS.file}</span>
-        <div class="tx"><b>${esc(f.name)}</b><small>${fmtSize(f.size)} · ${fmtDate(f.uploadedAt)}</small></div>
-        <a class="mini-btn" href="${fileUrl(f.path)}" target="_blank" rel="noopener" title="פתיחה">${ICONS.open}</a>
-        <a class="mini-btn" href="${fileUrl(f.path, 1)}" title="הורדה">${ICONS.down}</a>${delBtn(f.path)}</div>`).join('')}</div>`),
-    sec('פתקים', notes.length, `<div class="v-list">${notes.map((n) => `
-      <div class="v-row note"><span class="ic">${ICONS.note}</span>
-        <div class="tx">${n.title ? `<b>${esc(n.title)}</b>` : ''}<div class="note-text">${esc(n.text)}</div><small>${fmtDate(n.createdAt)}</small></div>
-        <button class="mini-btn" data-copy="${esc(n.text)}" title="העתקה">${ICONS.copy}</button>${delBtn(n.path)}</div>`).join('')}</div>`),
+        <figcaption>${linkBtn(ICON.down, 'הורדה', fileUrl(f.path, 1))}${del(f.path, f.name)}</figcaption></figure>`).join('')}</div>`),
+    section('files', 'קבצים', others.length, `<ul class="ag-list">${others.map((f) => `
+      <li><div class="ag-row">
+        <span class="ag-row-icon" style="--ag-tile:var(--orange)">${ICON.file}</span>
+        <a class="ag-row-body" href="${fileUrl(f.path)}" target="_blank" rel="noopener">
+          <span class="ag-row-title">${esc(f.name)}</span><span class="ag-row-subtitle">${fmtSize(f.size)} · ${fmtDate(f.uploadedAt)}</span></a>
+        ${linkBtn(ICON.down, 'הורדה', fileUrl(f.path, 1))}${del(f.path, f.name)}
+      </div></li>`).join('')}</ul>`),
+    section('notes', 'פתקים', notes.length, `<ul class="ag-list">${notes.map((n) => `
+      <li><div class="ag-row vault-note">
+        <span class="ag-row-icon" style="--ag-tile:var(--indigo)">${ICON.note}</span>
+        <span class="ag-row-body">${n.title ? `<span class="ag-row-title">${esc(n.title)}</span>` : ''}
+          <span class="vault-note-text">${esc(n.text)}</span><span class="ag-row-subtitle">${fmtDate(n.createdAt)}</span></span>
+        ${btn(ICON.copy, 'העתקה', `data-copy="${esc(n.text)}"`)}${del(n.path, n.title || 'הפתק')}
+      </div></li>`).join('')}</ul>`),
   ].join('');
+  applyFilter();
 
-  box.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
-    if (!confirm('למחוק את הפריט הזה?')) return;
-    try {
-      await api(`/api/vault?path=${encodeURIComponent(b.dataset.del)}`, { method: 'DELETE' });
-      refresh();
-    } catch (e) {
-      toast(`המחיקה נכשלה: ${e.message}`);
-    }
-  }));
+  box.querySelectorAll('[data-del]').forEach((b) => (b.onclick = () => confirmDelete(b.dataset.del, b.dataset.name)));
   box.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = async () => {
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
@@ -249,7 +303,7 @@ async function refresh() {
   }));
   box.querySelectorAll('[data-view]').forEach((m) => (m.onclick = () => {
     const v = document.createElement('div');
-    v.className = 'viewer';
+    v.className = 'ag-scrim vault-viewer';
     v.innerHTML = m.tagName === 'VIDEO'
       ? `<video src="${fileUrl(m.dataset.view)}" controls autoplay playsinline></video>`
       : `<img src="${fileUrl(m.dataset.view)}" alt="">`;
@@ -258,27 +312,70 @@ async function refresh() {
   }));
 }
 
-function itemDialog(type) {
-  const back = document.createElement('div');
-  back.className = 'dialog-back v-dialog';
-  back.innerHTML = `<form class="dialog" dir="rtl">
-      <h2>${type === 'link' ? 'הוספת קישור' : 'הוספת פתק'}</h2>
-      ${type === 'link'
-        ? '<input name="url" type="url" placeholder="https://..." required><input name="title" class="rtl" placeholder="שם (לא חובה)">'
-        : '<input name="title" class="rtl" placeholder="כותרת (לא חובה)"><textarea name="text" placeholder="כתוב כאן…" required></textarea>'}
-      <div class="row"><button type="button" class="txt-btn" data-x>ביטול</button><button class="txt-btn solid">שמירה</button></div>
-    </form>`;
-  vaultEl.append(back);
-  const form = back.querySelector('form');
-  form.querySelector('input,textarea').focus();
-  const close = () => back.remove();
-  back.querySelector('[data-x]').onclick = close;
-  back.onclick = (e) => e.target === back && close();
-  form.onsubmit = async (e) => {
+// Modal layer: a scrim plus a sheet or alert, closed by the scrim, Escape or its own buttons.
+function modal(html, from) {
+  const scrim = document.createElement('div');
+  scrim.className = 'ag-scrim';
+  const wrap = document.createElement('div');
+  wrap.innerHTML = html;
+  const el = wrap.firstElementChild;
+  vaultEl.append(scrim, el);
+  window.AdamGlass?.morph(el, from, false);
+  const onKey = (e) => e.key === 'Escape' && close();
+  function close() {
+    document.removeEventListener('keydown', onKey);
+    scrim.remove();
+    window.AdamGlass?.morph(el, from, true, () => el.remove());
+    if (!window.AdamGlass) el.remove();
+  }
+  scrim.onclick = close;
+  document.addEventListener('keydown', onKey);
+  return { el, close };
+}
+
+function confirmDelete(path, name) {
+  const { el, close } = modal(`<div class="ag-alert vault-alert ag-rise" role="alertdialog" aria-labelledby="vAlertT" dir="rtl">
+      <div><h2 class="ag-alert-title" id="vAlertT">למחוק את "${esc(name)}"?</h2>
+      <p class="ag-alert-message">אי אפשר לבטל את המחיקה.</p></div>
+      <div class="ag-alert-actions">
+        <button class="ag-btn" type="button" data-x>ביטול</button>
+        <button class="ag-btn ag-btn--prominent ag-btn--destructive" type="button" data-ok>מחיקה</button>
+      </div></div>`);
+  el.querySelector('[data-x]').onclick = close;
+  el.querySelector('[data-ok]').onclick = async () => {
+    close();
+    try {
+      await api(`/api/vault?path=${encodeURIComponent(path)}`, { method: 'DELETE' });
+      refresh();
+    } catch (e) {
+      toast(`המחיקה נכשלה: ${e.message}`);
+    }
+  };
+  el.querySelector('[data-ok]').focus();
+}
+
+function itemSheet(type, from) {
+  const isLink = type === 'link';
+  const { el, close } = modal(`<form class="ag-sheet ag-sheet-docked vault-sheet" role="dialog" aria-labelledby="vSheetT" dir="rtl">
+      <div class="ag-grabber"></div>
+      <div class="ag-sheet-header">
+        <button class="ag-btn ag-btn--icon" type="button" aria-label="ביטול" data-x>${ICON.close}</button>
+        <h2 class="ag-sheet-title" id="vSheetT">${isLink ? 'קישור חדש' : 'פתק חדש'}</h2>
+        <button class="ag-btn ag-btn--icon ag-btn--prominent" type="submit" aria-label="שמירה">${ICON.check}</button>
+      </div>
+      ${isLink
+        ? `<label class="vault-field">כתובת<input class="ag-field ltr" name="url" type="url" placeholder="https://" required></label>
+           <label class="vault-field">שם (לא חובה)<input class="ag-field" name="title" placeholder="למשל: מסמכים לבית הספר"></label>`
+        : `<label class="vault-field">כותרת (לא חובה)<input class="ag-field" name="title"></label>
+           <label class="vault-field">פתק<textarea class="ag-field" name="text" required></textarea></label>`}
+    </form>`, from);
+  el.querySelector('[data-x]').onclick = close;
+  el.querySelector('input,textarea').focus();
+  el.onsubmit = async (e) => {
     e.preventDefault();
-    const body = type === 'link'
-      ? { type, url: form.url.value.trim(), title: form.title.value.trim() }
-      : { type, text: form.text.value, title: form.title.value.trim() };
+    const body = isLink
+      ? { type, url: el.url.value.trim(), title: el.title.value.trim() }
+      : { type, text: el.text.value, title: el.title.value.trim() };
     try {
       await api('/api/vault', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       close();
@@ -293,10 +390,12 @@ let uploader;
 async function uploadFiles(files) {
   uploader ||= (await import('./vendor/blob-client.js')).upload;
   const box = vaultEl.querySelector('#vProgress');
+  box.hidden = false;
   await Promise.all(files.map(async (file) => {
-    const row = document.createElement('div');
-    row.className = 'prog';
-    row.innerHTML = `<span>${esc(file.name)}</span><div class="bar"><i></i></div>`;
+    const row = document.createElement('li');
+    row.innerHTML = `<div class="ag-row"><span class="ag-row-icon" style="--ag-tile:var(--teal)">${ICON.upload}</span>
+      <span class="ag-row-body"><span class="ag-row-title">${esc(file.name)}</span>
+      <span class="vault-bar-track"><i></i></span></span></div>`;
     box.append(row);
     const bar = row.querySelector('i');
     const name = file.name.replace(/[\/\\\u0000-\u001f]/g, '_').slice(-150) || 'file';
@@ -312,10 +411,11 @@ async function uploadFiles(files) {
       });
       row.remove();
     } catch (e) {
-      row.classList.add('err');
-      row.querySelector('span').textContent = `${file.name}: ההעלאה נכשלה (${e.message})`;
+      row.querySelector('.ag-row-title').textContent = `${file.name}: ההעלאה נכשלה (${e.message})`;
+      row.querySelector('.ag-row-icon').style.setProperty('--ag-tile', 'var(--red)');
       setTimeout(() => row.remove(), 8000);
     }
   }));
+  if (!box.children.length) box.hidden = true;
   refresh();
 }
